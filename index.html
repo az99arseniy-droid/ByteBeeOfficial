@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ByteBee Project</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(to bottom right, #0a1a3f, #3a1a5f);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .header {
+            height: 6vh;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            background-color: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #add8e6;
+            text-shadow: 0 0 10px rgba(135, 206, 235, 0.5);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-button {
+            background: none;
+            border: none;
+            color: white;
+            font-family: 'Roboto', sans-serif;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 8px 16px;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .nav-button:hover {
+            color: #add8e6;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-button.active {
+            color: #add8e6;
+            background-color: rgba(173, 216, 230, 0.2);
+            box-shadow: 0 0 8px rgba(135, 206, 235, 0.4);
+        }
+
+        .content {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            height: calc(94vh - 6vh);
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .project-title {
+            font-size: 3.5rem;
+            text-shadow: 0 0 15px rgba(135, 206, 235, 0.8);
+            border: 1px solid rgba(135, 206, 235, 0.5);
+            padding: 15px 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .welcome-text {
+            font-size: 1.8rem;
+            text-align: center;
+            width: 100%;
+            margin-top: 20px;
+            color: #add8e6;
+            margin-bottom: 40px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+            width: 100%;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #add8e6;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 5px;
+            height: 20px;
+            background-color: #add8e6;
+            border-radius: 2px;
+        }
+
+        .text-block {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .github-link {
+            color: #add8e6;
+            text-decoration: none;
+            font-weight: 500;
+            transition: text-decoration 0.3s;
+        }
+
+        .github-link:hover {
+            text-decoration: underline;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .loading {
+            color: #add8e6;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">ByteBee</div>
+        <div class="nav-buttons">
+            <button class="nav-button active" onclick="showHome()">Главная</button>
+            <button class="nav-button" onclick="showProject()">Проект</button>
+            <button class="nav-button" onclick="showCode()">Код</button>
+            <button class="nav-button" onclick="showGitHub()">Гитхаб</button>
+        </div>
+    </div>
+
+    <div class="content">
+        <h1 class="project-title" id="main-title">ByteBee project</h1>
+        <div id="content-area"></div>
+    </div>
+
+    <script>
+        function updateActiveButton(activeButton) {
+            document.querySelectorAll('.nav-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            activeButton.classList.add('active');
+        }
+
+        function showHome() {
+            const button = event.target;
+            updateActiveButton(button);
+            document.getElementById('main-title').textContent = 'ByteBee';
+            document.getElementById('main-title').style.fontSize = '3.5rem';
+            document.getElementById('main-title').style.textAlign = 'center';
+            document.getElementById('main-title').classList.remove('hidden');
+            document.getElementById('content-area').innerHTML = `
+                <p class="welcome-text">Добро пожаловать в проект ByteBee!</p>
+                <div class="section">
+                    <h2 class="section-title">О проекте</h2>
+                    <p class="text-block">ByteBee — это современный хакерский мультитул на базе ESP8266 с минималистичным интерфейсом.</p>
+                    <p class="text-block">Проект сочетает в себе компактность, функциональность и широкие возможности для расширения.</p>
+                </div>`;
+        }
+
+        function showProject() {
+            const button = event.target;
+            updateActiveButton(button);
+            document.getElementById('main-title').classList.add('hidden');
+            document.getElementById('content-area').innerHTML = `
+                <div class="section">
+                    <h2 class="section-title">Введение</h2>
+                    <p class="text-block">Хакерский мультитул на ESP8266</p>
+                    <p class="text-block">Компактный и функциональный мультитул на базе ESP8266 — это удобное устройство для работы с беспроводными сетями, тестирования и изучения возможностей Wi‑Fi технологий.</p>
+            <p class="text-block">Проект сочетает минималистичный дизайн, простое управление и широкие возможности расширения.</p>
+                </div>
+                <div class="section">
+            <h2 class="section-title">Характеристики</h2>
+            <p class="text-block">Микроконтроллер: ESP8266<br>
+                        Дисплей: OLED 0.96" (128×64, I2C)<br>
+            Управление: 2 кнопки<br>
+            Питание: USB / аккумулятор (опционально)<br>
+            Ультратонкий форм‑фактор</p>
+                </div>
+                <div class="section">
+            <h2 class="section-title">Интерфейс</h2>
+            <p class="text-block">OLED‑дисплей 0.96 дюйма обеспечивает чёткое и контрастное отображение информации.</p>
+            <p class="text-block">Чёрный фон, белый текст<br>
+            Простое меню<br>
+            Отображение сетей, статусов и функций<br>
+            Быстрая навигация<br>
+            🎮 Управление (2 кнопки)</p>
+            <p class="text-block">Устройство управляется всего двумя кнопками, что делает его максимально простым и удобным.</p>
+            <p class="text-block">Назначение кнопок:<br>
+            Кнопка 1 (NAV / NEXT) — переключение пунктов меню<br>
+            Кнопка 2 (SELECT / OK) — выбор и подтверждение</p>
+            <p class="text-block">Долгое нажатие может использоваться для возврата назад или вызова дополнительных функций.</p>
+            <p class="text-block">Минималистичная схема управления позволяет легко использовать устройство одной рукой.</p>
+                </div>
+                <div class="section">
+            <h2 class="section-title">Возможности</h2>
+            <ul class="text-block">
+                <li>Сканирование Wi‑Fi сетей</li>
+                <li>Анализ уровня сигнала</li>
+                <li>Тестирование безопасности</li>
+                <li>Работа с MAC‑адресами</li>
+                <li>Поддержка кастомных скриптов</li>
+                <li>Обновление прошивки через OTA</li>
+            </ul>
+                </div>`;
+        }
+
+        function showCode() {
+            const button = event.target;
+            updateActiveButton(button);
+            document.getElementById('main-title').classList.add('hidden');
+            document.getElementById('content-area').innerHTML = `
+                <div class="section">
+                    <h2 class="section-title">Исходный код</h2>
+                    <p class="text-block loading">Загрузка кода...</p>
+                    <div class="code-preview">
+                        <pre class="text-block" style="background: rgba(0,0,0,0.5); padding: 15px; border-radius: 5px; overflow-x: auto;">
+// Пример структуры кода
+#include &lt;ESP8266WiFi.h&gt;
+#include &lt;Wire.h&gt;
+#include &lt;Adafruit_GFX.h&gt;
+
+class ByteBeeTool {
+  public:
+    void scanNetworks();
+    void displayMenu();
+    void handleButtons();
+};
+                        </pre>
+                    </div>
+            </div>`;
+        }
+
+        function showGitHub() {
+            const button = event.target;
+            updateActiveButton(button);
+            document.getElementById('main-title').classList.add('hidden');
+            document.getElementById('content-area').innerHTML = `
+                <div class="section">
+                    <h2 class="section-title">GitHub репозиторий</h2>
+                    <p class="text-block">Перейди на GitHub разработчика и будь всегда первым — <a class="github-link" href="https://github.com/Sh1k154-creator" target="_blank">github.com/Sh1k154-creator</a></p>
+                    <p class="text-block">В репозитории ты найдёшь:</p>
+            <ul class="text-block">
+                <li>Актуальный исходный код</li>
+                <li>Инструкции по сборке</li>
+                <li>Схемы подключения</li>
+                <li>Список компонентов</li>
+                <li>Руководство пользователя</li>
+                <li>Журнал изменений</li>
+            </ul>
+            <p class="text-block">Не забудь поставить звёздочку проекту, если он тебе понравился!</p>
+                </div>`;
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            showHome();
+        });
+    </script>
+</body>
+</html>
